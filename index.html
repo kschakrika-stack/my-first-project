@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8f3">
+  <title>CareNest — Healthcare made human</title>
+  <style>
+    :root {
+      --ink: #172f29;
+      --muted: #74817b;
+      --green: #17684f;
+      --green-dark: #10583f;
+      --soft-green: #e7eee6;
+      --line: #e9ece5;
+      --paper: #fffefa;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #f7f8f3;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    .page { width: min(1280px, calc(100% - 72px)); margin: 0 auto; }
+    .header {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 82px;
+      border-bottom: 1px solid #e8ebe4;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 780; letter-spacing: -.6px; }
+    .brand-mark {
+      display: grid;
+      width: 35px;
+      height: 35px;
+      place-items: center;
+      border-radius: 12px;
+      background: #e5eee4;
+      color: var(--green);
+    }
+    .brand-mark svg { width: 21px; height: 21px; }
+    .navigation { display: flex; align-items: center; gap: 34px; color: #64736c; font-size: 12px; font-weight: 600; }
+    .navigation a:hover, .login-link:hover { color: var(--green); }
+    .header-actions { display: flex; align-items: center; gap: 23px; font-size: 12px; font-weight: 700; }
+    .login-link { color: #52635b; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 43px;
+      padding: 0 19px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--green);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: background .18s, transform .18s, box-shadow .18s;
+    }
+    .button:hover { transform: translateY(-1px); background: var(--green-dark); box-shadow: 0 8px 18px #17684f27; }
+    .button svg { width: 14px; height: 14px; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: .91fr 1.09fr;
+      align-items: center;
+      gap: 44px;
+      min-height: 555px;
+      padding: 36px 0 43px;
+    }
+    .hero-copy { position: relative; z-index: 1; padding: 4px 0 8px; }
+    .eyebrow { display: flex; align-items: center; gap: 8px; color: #77877e; font-size: 11px; font-weight: 650; letter-spacing: .15px; }
+    .eyebrow-mark { width: 7px; height: 7px; border-radius: 50%; background: #87ae91; }
+    h1 { max-width: 550px; margin: 18px 0 15px; font-size: clamp(48px, 5.3vw, 72px); font-weight: 720; letter-spacing: -4px; line-height: .99; }
+    h1 .soft { color: #8eaa94; }
+    .hero-copy > p { max-width: 420px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .hero-actions { display: flex; align-items: center; gap: 12px; margin-top: 24px; }
+    .hero-actions .button { min-height: 44px; padding: 0 18px; }
+    .secondary-button { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 0 13px; color: #415b4e; font-size: 11px; font-weight: 700; }
+    .play-mark { display: grid; width: 29px; height: 29px; place-items: center; border: 1px solid #e7ece5; border-radius: 50%; background: white; color: var(--green); }
+    .play-mark svg { width: 11px; height: 11px; margin-left: 2px; }
+    .patient-proof { display: flex; align-items: center; gap: 11px; margin-top: 24px; }
+    .mini-avatars { display: flex; padding-left: 3px; }
+    .mini-avatar { display: grid; width: 27px; height: 27px; margin-left: -4px; place-items: center; border: 2px solid #f7f8f3; border-radius: 50%; background: #d3a78a; color: #fff; font-size: 8px; font-weight: 800; }
+    .mini-avatar:nth-child(2) { background: #78918a; }
+    .mini-avatar:nth-child(3) { background: #b7775e; }
+    .mini-avatar:nth-child(4) { background: #c9ab7e; }
+    .proof-text strong { display: block; font-size: 14px; letter-spacing: -.4px; }
+    .proof-text span { display: block; margin-top: 2px; color: #89938d; font-size: 9px; }
+
+    .hero-art {
+      position: relative;
+      min-width: 0;
+      height: 460px;
+      overflow: visible;
+      border-radius: 26px 26px 26px 110px;
+      background: #e6ede5;
+    }
+    .hero-art::before { position: absolute; top: -19px; right: 20px; width: 110px; height: 110px; border: 1px solid #b9c9b9; border-radius: 50%; content: ""; }
+    .doctor-illustration { display: block; width: 100%; height: 100%; overflow: hidden; border-radius: inherit; }
+    .art-label, .appointment-card, .review-card, .impact-card {
+      position: absolute;
+      border: 1px solid #edf0e9;
+      background: #fffefa;
+      box-shadow: 0 12px 32px #263e3214;
+    }
+    .art-label { top: 28px; left: -29px; display: flex; align-items: center; gap: 10px; width: 175px; padding: 12px; border-radius: 14px; }
+    .art-label-icon { display: grid; flex: 0 0 31px; width: 31px; height: 31px; place-items: center; border-radius: 11px; background: #edf3ec; color: var(--green); }
+    .art-label-icon svg { width: 18px; height: 18px; }
+    .art-label strong, .appointment-card strong { display: block; font-size: 9px; }
+    .art-label small, .appointment-card small { display: block; margin-top: 4px; color: #818d85; font-size: 8px; }
+    .appointment-card { right: -17px; bottom: 106px; width: 190px; padding: 14px; border-radius: 16px; }
+    .appointment-top { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 8px; font-weight: 750; }
+    .calendar-icon { display: grid; width: 22px; height: 22px; place-items: center; border-radius: 7px; background: #eef3eb; color: var(--green); }
+    .calendar-icon svg { width: 13px; height: 13px; }
+    .doctor-row { display: flex; align-items: center; gap: 8px; }
+    .doctor-avatar { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 50%; background: #d8aa89; color: white; font-size: 9px; font-weight: 750; }
+    .appointment-meta { display: flex; gap: 12px; margin: 11px 0; color: #718078; font-size: 8px; }
+    .appointment-cta { display: block; padding: 8px 9px; border-radius: 9px; background: var(--green); color: white; font-size: 8px; font-weight: 700; text-align: center; }
+    .review-card { bottom: 25px; left: -20px; width: 194px; padding: 13px 15px; border-radius: 15px; }
+    .quote-mark { color: #99ad9b; font-family: Georgia, serif; font-size: 24px; line-height: .7; }
+    .review-card p { margin: 7px 0 10px; color: #63726a; font-size: 8px; line-height: 1.6; }
+    .review-person { display: flex; align-items: center; gap: 7px; font-size: 8px; font-weight: 750; }
+    .review-person span { color: #839087; font-size: 7px; font-weight: 500; }
+    .stars { margin-left: auto; color: #6d9472; letter-spacing: 1px; }
+    .impact-card { right: 14px; bottom: 16px; display: flex; align-items: flex-end; justify-content: space-between; width: 142px; height: 79px; padding: 12px; border-radius: 15px; background: #edf3eb; }
+    .impact-card strong { display: block; font-size: 15px; }
+    .impact-card small { display: block; margin-top: 4px; color: #7d8b81; font-size: 7px; }
+    .bars { display: flex; align-items: flex-end; gap: 4px; height: 36px; }
+    .bars i { width: 8px; border-radius: 3px 3px 0 0; background: #9ab69e; }
+    .bars i:nth-child(1) { height: 11px; }.bars i:nth-child(2) { height: 17px; }.bars i:nth-child(3) { height: 22px; }.bars i:nth-child(4) { height: 29px; }.bars i:nth-child(5) { height: 35px; }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      padding: 21px 0 23px;
+      border-top: 1px solid #e8ebe4;
+      border-bottom: 1px solid #e8ebe4;
+    }
+    .benefit { display: flex; align-items: center; gap: 10px; color: #66776e; font-size: 10px; font-weight: 650; }
+    .benefit-icon { display: grid; flex: 0 0 31px; width: 31px; height: 31px; place-items: center; border: 1px solid #e9eee7; border-radius: 10px; background: #fffefa; color: var(--green); }
+    .benefit-icon svg { width: 16px; height: 16px; }
+
+    .portal-section { padding: 84px 0; scroll-margin-top: 24px; }
+    .portal-heading { max-width: 560px; margin: 0 auto 30px; text-align: center; }
+    .portal-heading .eyebrow { justify-content: center; }
+    .portal-heading h2 { margin: 13px 0 9px; font-size: 34px; letter-spacing: -1.4px; }
+    .portal-heading p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .auth-card { width: min(480px, 100%); margin: 0 auto; padding: 30px; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); box-shadow: 0 18px 50px #263e320b; }
+    .auth-topline { margin-bottom: 20px; color: var(--muted); font-size: 11px; text-align: right; }
+    .text-button { padding: 2px 0; border: 0; background: none; color: var(--green); font-size: inherit; font-weight: 750; cursor: pointer; }
+    .auth-card h3 { margin: 0 0 6px; font-size: 22px; letter-spacing: -.6px; }
+    .auth-subtitle { margin: 0 0 20px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .role-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 18px; padding: 4px; border: 1px solid #edf0ea; border-radius: 11px; background: #f5f7f3; }
+    .role-button { min-height: 37px; border: 0; border-radius: 8px; background: transparent; color: #73827a; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .role-button[aria-pressed="true"] { background: white; color: var(--green-dark); box-shadow: 0 2px 8px #183d2d12; }
+    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 11px; }
+    .field { min-width: 0; margin-bottom: 13px; }
+    .field.full { grid-column: 1 / -1; }
+    .field[hidden] { display: none; }
+    .field label { display: block; margin: 0 0 6px; color: #38564b; font-size: 10px; font-weight: 750; }
+    .input-wrap { position: relative; }
+    .input-wrap input, .input-wrap select { width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; outline: none; background: white; color: var(--ink); font-size: 11px; }
+    .input-wrap input:focus, .input-wrap select:focus { border-color: #56a88e; box-shadow: 0 0 0 3px #56a88e1c; }
+    .input-wrap input::placeholder { color: #a5b0aa; }
+    .form-options { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 1px 0 16px; color: var(--muted); font-size: 10px; }
+    .remember { display: flex; align-items: center; gap: 6px; }
+    .remember input { accent-color: var(--green); }
+    .auth-submit { width: 100%; min-height: 44px; border: 0; border-radius: 10px; background: var(--green); color: white; font-size: 11px; font-weight: 750; cursor: pointer; }
+    .auth-submit:hover { background: var(--green-dark); }
+    .notice { display: none; margin-top: 12px; padding: 10px; border: 1px solid #cfe7d8; border-radius: 9px; background: #eff8f1; color: #286347; font-size: 10px; line-height: 1.5; }
+    .notice.visible { display: block; }
+    .notice.error { border-color: #f2d2c8; background: #fff5f1; color: #96533f; }
+    .footer { padding: 22px 0 28px; border-top: 1px solid #e8ebe4; color: #839087; font-size: 10px; text-align: center; }
+    :focus-visible { outline: 3px solid #57b69680; outline-offset: 3px; }
+
+    @media (max-width: 900px) {
+      .page { width: min(100% - 44px, 720px); }
+      .navigation { gap: 18px; }
+      .hero { grid-template-columns: 1fr 1fr; gap: 24px; min-height: 485px; }
+      .hero-art { height: 380px; }
+      h1 { font-size: clamp(46px, 6vw, 60px); }
+      .appointment-card { right: -10px; }
+      .benefits { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .page { width: calc(100% - 36px); }
+      .header { min-height: 70px; }
+      .navigation { display: none; }
+      .header-actions { gap: 14px; }
+      .header-actions .button { min-height: 38px; padding: 0 12px; font-size: 10px; }
+      .hero { grid-template-columns: 1fr; gap: 30px; padding: 48px 0 35px; }
+      .hero-copy { max-width: 500px; }
+      h1 { max-width: 490px; margin-top: 15px; font-size: clamp(50px, 12vw, 68px); }
+      .hero-copy > p { font-size: 12px; }
+      .hero-art { width: calc(100% - 13px); height: min(390px, 90vw); margin: 0 8px 10px 5px; }
+      .art-label { left: -9px; }
+      .appointment-card { right: -10px; bottom: 89px; }
+      .review-card { left: -9px; bottom: 15px; width: 176px; }
+      .impact-card { display: none; }
+      .benefits { gap: 15px 8px; padding: 18px 0; }
+      .benefit { font-size: 9px; }
+      .portal-section { padding: 64px 0; }
+    }
+    @media (max-width: 390px) {
+      .page { width: calc(100% - 28px); }
+      .brand { font-size: 17px; }
+      .header-actions { gap: 10px; font-size: 11px; }
+      .header-actions .button { padding: 0 10px; }
+      .hero-actions { gap: 4px; }
+      .hero-actions .button { padding: 0 12px; }
+      .secondary-button { padding: 0 7px; }
+      .appointment-card { width: 169px; }
+      .auth-card { padding: 23px 20px; }
+      .fields { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header page">
+    <a class="brand" href="#home" aria-label="CareNest home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </span>
+      CareNest
+    </a>
+    <nav class="navigation" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#care">Services</a>
+      <a href="#about">About</a>
+      <a href="#portal">Resources</a>
+    </nav>
+    <div class="header-actions">
+      <a class="login-link" href="#portal">Log in</a>
+      <a class="button" href="#portal">Book an appointment
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero page" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-mark"></span> Better care. Brighter tomorrows.</div>
+        <h1>Healthcare<br><span class="soft">Made</span> Human.</h1>
+        <p>Accessible, thoughtful care that brings patients and doctors closer. Find your care team, manage appointments, and feel supported at every step.</p>
+        <div class="hero-actions">
+          <a class="button" href="#portal">Book an appointment
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="secondary-button" href="#care"><span class="play-mark"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 2.2 9.5 6 3 9.8V2.2Z"/></svg></span>Discover our care</a>
+        </div>
+        <div class="patient-proof">
+          <div class="mini-avatars" aria-hidden="true"><span class="mini-avatar">A</span><span class="mini-avatar">M</span><span class="mini-avatar">J</span><span class="mini-avatar">S</span></div>
+          <div class="proof-text"><strong>20k+</strong><span>Patients choosing better care</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art" role="img" aria-label="Illustration of a doctor ready to care for patients">
+        <svg class="doctor-illustration" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="scene" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4ede4"/><stop offset="1" stop-color="#cfded2"/></linearGradient>
+            <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#dce8df"/></linearGradient>
+            <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9b797"/><stop offset="1" stop-color="#cc8e70"/></linearGradient>
+          </defs>
+          <rect width="600" height="500" fill="url(#scene)"/>
+          <circle cx="466" cy="93" r="115" fill="#f3f5ed" opacity=".8"/>
+          <path d="M28 0h130v500H28z" fill="#d5e2d6" opacity=".45"/>
+          <path d="M49 0v500M111 0v500" stroke="#fff" stroke-width="5" opacity=".5"/>
+          <path d="M0 409c114-39 221-33 328 8 103 39 186 35 272 0v83H0v-91Z" fill="#b9cdbd" opacity=".68"/>
+          <path d="M155 311c4-63 35-107 96-121 78-18 159 14 179 91l22 219H117l38-189Z" fill="url(#coat)"/>
+          <path d="M244 194c18 22 40 34 66 35 23 0 45-12 63-35l31 30-45 64-49-24-49 25-42-67 25-28Z" fill="#f9faf5"/>
+          <path d="m292 229 18 42 17-42-11-18h-15l-9 18Z" fill="#67927b"/>
+          <path d="m309 270-8 80 10 76 10-76-9-80" fill="#c7d7cc"/>
+          <path d="M273 346h77M274 358h59" stroke="#bdcec2" stroke-width="4" stroke-linecap="round"/>
+          <path d="M202 305c32 17 61 24 94 25M405 304c-31 17-58 24-89 25" stroke="#d4e0d7" stroke-width="4" fill="none"/>
+          <path d="M254 111c0-61 31-96 78-96 55 0 81 39 74 100l-13 59c-8 34-32 58-67 58s-62-23-69-58l-3-63Z" fill="url(#skin)"/>
+          <path d="M252 121c-14-73 16-117 79-117 61 0 91 45 76 118-9-28-25-47-45-57-19 20-52 33-98 33l-8 42-4-19Z" fill="#493b33"/>
+          <path d="M263 124c15-1 26-9 32-23 23 18 59 23 100 19" fill="none" stroke="#3b302b" stroke-width="10" stroke-linecap="round"/>
+          <path d="M289 139h3M354 139h3" stroke="#4c4039" stroke-width="5" stroke-linecap="round"/>
+          <path d="M305 172c11 9 23 9 34 0" fill="none" stroke="#a86453" stroke-width="4" stroke-linecap="round"/>
+          <path d="M266 153c7 18 22 25 39 26M372 152c-7 18-21 25-38 27" fill="none" stroke="#d28f73" stroke-width="3" opacity=".65"/>
+          <path d="M234 276c-25 34-42 73-43 113-1 25 15 38 39 39l67-2-2-28-43-13 17-75" fill="url(#coat)"/>
+          <path d="M393 275c23 36 42 73 43 112 1 25-15 38-39 39l-62-1 1-28 40-14-14-74" fill="url(#coat)"/>
+          <path d="M226 385c4 14 19 21 38 16 17-4 32-16 34-29l-10-13c-16 8-37 12-60 12l-2 14Z" fill="url(#skin)"/>
+          <path d="M381 380c4-13 18-20 35-16 17 4 29 16 28 28l-9 11c-14-7-32-11-53-10l-1-13Z" fill="url(#skin)"/>
+          <path d="M222 317c-11 38-14 68-7 95 5 18 20 24 39 19l21-13-8-24-20-4 14-50" fill="#f7f8f1"/>
+          <path d="M402 315c12 38 16 67 10 95-4 18-19 25-38 20l-21-12 7-25 20-4-14-49" fill="#f7f8f1"/>
+          <path d="M196 372c-11 8-17 19-17 32 0 7 6 11 12 7l13-10M430 372c10 8 16 19 15 32 0 7-6 11-12 7l-12-10" fill="none" stroke="#d39a7c" stroke-width="10" stroke-linecap="round"/>
+          <path d="M364 248c-6 56-23 82-53 82-30 0-48-26-54-82" fill="none" stroke="#6b9680" stroke-width="5"/>
+          <circle cx="311" cy="331" r="6" fill="#6b9680"/>
+          <rect x="443" y="221" width="114" height="123" rx="18" fill="#fffefa" opacity=".88"/>
+          <path d="M465 258h69M465 274h53M465 290h60" stroke="#c9d8cb" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="478" cy="237" r="8" fill="#e39376"/>
+          <path d="M475 237h6M478 234v6" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="515" cy="320" r="21" fill="#e7efe6"/>
+          <path d="M515 307v26M502 320h26" stroke="#4d8364" stroke-width="4" stroke-linecap="round"/>
+          <path d="M86 89c13-18 30-28 53-30" fill="none" stroke="#fffefa" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+          <circle cx="79" cy="101" r="7" fill="#a2bca4"/>
+          <circle cx="522" cy="91" r="5" fill="#e29074"/>
+        </svg>
+        <div class="art-label">
+          <span class="art-label-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" stroke="currentColor" stroke-width="1.7"/><path d="M8 12h2l1.2-2 1.8 4 1.2-2H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><strong>Compassionate care</strong><small>Every step of the way</small></span>
+        </div>
+        <div class="appointment-card">
+          <div class="appointment-top"><span class="calendar-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="5" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 3v4M13.5 3v4M3 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span> Your next appointment</div>
+          <div class="doctor-row"><span class="doctor-avatar">DR</span><span><strong>Your care team</strong><small>Here when you need us</small></span></div>
+          <div class="appointment-meta"><span>♡ Connected care</span><span>✦ Easy follow-up</span></div>
+          <a class="appointment-cta" href="#portal">Find your doctor&nbsp; →</a>
+        </div>
+        <div class="review-card">
+          <div class="quote-mark">“</div>
+          <p>CareNest made it easier to stay connected with my care team. I feel supported at every step.</p>
+          <div class="review-person"><span class="doctor-avatar">P</span><span>CareNest patient<br>Patient story</span><span class="stars">★★★★★</span></div>
+        </div>
+        <div class="impact-card"><span><strong>20k+</strong><small>Patients finding care</small></span><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+      </div>
+    </section>
+
+    <section class="benefits page" id="care" aria-label="CareNest benefits">
+      <div class="benefit"><span class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11h-6v-6h-4v6H4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>Trusted professionals</div>
+      <div class="benefit"><span class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>Here when you need us</div>
+      <div class="benefit"><span class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 20 6v5.5c0 4.4-3 7.8-8 9.5-5-1.7-8-5.1-8-9.5V6l8-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Private and secure</div>
+      <div class="benefit"><span class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 3v4M16 3v4M4 10h16M8 14h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>Simple scheduling</div>
+    </section>
+
+    <section class="portal-section page" id="portal">
+      <div class="portal-heading" id="about">
+        <div class="eyebrow"><span class="eyebrow-mark"></span> Your care, all in one place</div>
+        <h2>Let's get you connected.</h2>
+        <p>Sign in or create an account to find your doctor, manage appointments, and stay connected with your care team.</p>
+      </div>
+      <div class="auth-card">
+        <div class="auth-topline"><span id="toplineText">New to CareNest?</span> <button class="text-button" id="modeLink" type="button">Create an account</button></div>
+        <h3 id="formHeading">Welcome back</h3>
+        <p class="auth-subtitle" id="formSubtitle">Choose your account type to continue.</p>
+        <div class="role-switch" role="group" aria-label="Choose your account type">
+          <button class="role-button" type="button" data-role="Patient" aria-pressed="true">Patient</button>
+          <button class="role-button" type="button" data-role="Doctor" aria-pressed="false">Doctor</button>
+        </div>
+        <form id="accountForm">
+          <div class="fields">
+            <div class="field full" id="nameField" hidden>
+              <label for="fullName">Full name</label>
+              <div class="input-wrap"><input id="fullName" name="fullName" type="text" autocomplete="name" placeholder="How should we address you?"></div>
+            </div>
+            <div class="field full" id="specialtyField" hidden>
+              <label for="specialty">Medical specialty</label>
+              <div class="input-wrap"><select id="specialty" name="specialty"><option value="">Select your specialty</option><option>Family medicine</option><option>Cardiology</option><option>Dermatology</option><option>Pediatrics</option><option>Neurology</option><option>Other</option></select></div>
+            </div>
+            <div class="field full">
+              <label for="email" id="emailLabel">Email address</label>
+              <div class="input-wrap"><input id="email" name="email" type="email" autocomplete="username" placeholder="you@example.com" required></div>
+            </div>
+            <div class="field full">
+              <label for="password">Password</label>
+              <div class="input-wrap"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" minlength="6" required></div>
+            </div>
+          </div>
+          <div class="form-options" id="loginOptions"><label class="remember"><input type="checkbox" name="remember"> Remember me</label><button class="text-button" id="forgotLink" type="button">Forgot password?</button></div>
+          <button class="auth-submit" id="submitButton" type="submit">Sign in to your account</button>
+          <div class="notice" id="notice" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="page">CareNest · Thoughtful care begins with a better connection.</div></footer>
+
+  <script>
+    const roleButtons = document.querySelectorAll(".role-button");
+    const accountForm = document.getElementById("accountForm");
+    const fullName = document.getElementById("fullName");
+    const specialty = document.getElementById("specialty");
+    const nameField = document.getElementById("nameField");
+    const specialtyField = document.getElementById("specialtyField");
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+    const notice = document.getElementById("notice");
+    let role = "Patient";
+    let isSignUp = false;
+
+    function showNotice(message, isError) {
+      notice.textContent = message;
+      notice.classList.toggle("error", Boolean(isError));
+      notice.classList.add("visible");
+    }
+
+    function updateForm() {
+      const doctor = role === "Doctor";
+      roleButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.role === role)));
+      nameField.hidden = !isSignUp;
+      fullName.required = isSignUp;
+      specialtyField.hidden = !(isSignUp && doctor);
+      specialty.required = isSignUp && doctor;
+      document.getElementById("loginOptions").hidden = isSignUp;
+      document.getElementById("modeLink").textContent = isSignUp ? "Sign in" : "Create an account";
+      document.getElementById("toplineText").textContent = isSignUp ? "Already have an account?" : "New to CareNest?";
+      document.getElementById("formHeading").textContent = isSignUp ? `Join as a ${role.toLowerCase()}` : "Welcome back";
+      document.getElementById("formSubtitle").textContent = isSignUp
+        ? doctor ? "Create your doctor account and connect with patients." : "Create your patient account and connect with your care team."
+        : doctor ? "Sign in to connect with patients and manage your care." : "Sign in to find your doctor and manage your appointments.";
+      document.getElementById("submitButton").textContent = isSignUp ? `Create ${role.toLowerCase()} account` : `Sign in as ${role.toLowerCase()}`;
+      document.getElementById("emailLabel").textContent = doctor ? "Professional email address" : "Email address";
+      email.placeholder = doctor ? "doctor@clinic.com" : "you@example.com";
+      password.autocomplete = isSignUp ? "new-password" : "current-password";
+      password.minLength = isSignUp ? 8 : 6;
+      password.placeholder = isSignUp ? "Create a password (8+ characters)" : "Enter your password";
+      notice.classList.remove("visible", "error");
+      notice.textContent = "";
+    }
+
+    roleButtons.forEach((button) => button.addEventListener("click", () => {
+      role = button.dataset.role;
+      updateForm();
+    }));
+
+    document.getElementById("modeLink").addEventListener("click", () => {
+      isSignUp = !isSignUp;
+      updateForm();
+    });
+
+    document.getElementById("forgotLink").addEventListener("click", () => {
+      showNotice("Password reset is not connected yet. Please contact your care provider for help.", true);
+    });
+
+    accountForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const message = isSignUp
+        ? `Your ${role.toLowerCase()} sign-up form is ready. Account creation needs to be connected to a secure service.`
+        : `Your ${role.toLowerCase()} sign-in form is ready. Authentication needs to be connected to a secure service.`;
+      showNotice(message, false);
+    });
+  </script>
+</body>
+</html>
